@@ -136,9 +136,7 @@ def fetch_efris_branches(company_name=None):
 				# skip nameless entries
 				continue
 
-			# Exact match search (case-insensitive). First try company_name, then name.
-			# Using filters with "=" does case-sensitive matching in DB, so perform normalized compare in Python.
-			# Fetch candidate companies and compare normalized strings to simulate case-insensitive exact match.
+			
 			candidates = frappe.get_all("Company", fields=["name", "company_name"])
 			matched_company = None
 			lower_branch = branch_name.lower()
