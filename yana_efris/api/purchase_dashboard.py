@@ -15,16 +15,7 @@ from datetime import date, timedelta
 from calendar import monthrange
 
 def get_allowed_companies():
-    """
-    Returns the active company for the current user.
-
-    If the user has multiple allowed companies, the current
-    default company is returned.
-
-    If no User Permissions exist (Administrator), the current
-    default company is returned. If no default company exists,
-    all companies are returned as a fallback.
-    """
+   
 
     allowed_companies = frappe.get_all(
         "User Permission",
@@ -190,7 +181,7 @@ def get_material_request_tracker():
         as_dict=True
     )
 
-    # Map database status to dashboard cards
+   
     for row in rows:
 
         status = row.status
