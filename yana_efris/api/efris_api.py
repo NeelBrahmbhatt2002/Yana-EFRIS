@@ -100,14 +100,7 @@ def get_exchange_rate(currency=None, company_name=None):
 
 @frappe.whitelist()
 def fetch_efris_branches(company_name=None):
-	"""
-	Simple flow:
-	  - call EFRIS T138 (make_post)
-	  - for each returned branch, find Company with exact matching company_name or name
-		(case-insensitive, trimmed)
-	  - set Company.custom_branch_id = branchId via db_set
-	Returns: { success: True, mapped: [...], not_found: [...] } or error
-	"""
+	
 	try:
 		# import your make_post helper (adjust path as needed)
 		from uganda_compliance.efris.api_classes.efris_api import make_post
@@ -138,7 +131,7 @@ def fetch_efris_branches(company_name=None):
 
 			# Exact match search (case-insensitive). First try company_name, then name.
 			# Using filters with "=" does case-sensitive matching in DB, so perform normalized compare in Python.
-			# Fetch candidate companies and compare normalized strings to simulate case-insensitive exact match.
+			
 			candidates = frappe.get_all("Company", fields=["name", "company_name"])
 			matched_company = None
 			lower_branch = branch_name.lower()
